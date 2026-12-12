@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Food Hub Mini App</title>
+<title>Food Hub Stock</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -308,7 +308,7 @@ input[type=file].hidden-input{display:none}
       <section class="glass featured" aria-label="Caja destacada">
         <div class="featured-photo" id="featuredPhoto"></div>
         <div class="featured-body">
-          <h2><span id="featuredName">Caja Principal</span><span class="star" id="featuredStar">★ CAJA BASE</span></h2>
+          <h2><span id="featuredName">Stock</span><span class="star" id="featuredStar">★ CAJA BASE</span></h2>
           <p class="desc" id="featuredDesc"></p>
           <div class="statrow">
             <div class="stat"><b id="statItems">0</b><span>Artículos</span></div>
@@ -515,7 +515,7 @@ input[type=file].hidden-input{display:none}
       </div>
       <input type="file" id="boxPhotoFile" class="hidden-input" accept="image/*">
     </div>
-    <div class="field"><label for="bName">Nombre *</label><input id="bName" required placeholder="Ej.: Caja Principal" autocomplete="off"></div>
+    <div class="field"><label for="bName">Nombre *</label><input id="bName" required placeholder="Ej.: Stock" autocomplete="off"></div>
     <div class="field"><label for="bDesc">Descripción</label><textarea id="bDesc" placeholder="Qué guardas aquí, dónde está…"></textarea></div>
     <div class="sheet-actions">
       <button type="button" class="btn ghost" data-close>Cancelar</button>
@@ -635,7 +635,7 @@ function seedState(){
     version:1,
     featuredBoxId:a,
     boxes:[
-      {id:a,name:"Caja Principal",desc:"Tu caja base. Renómbrala, ponle foto y guarda aquí lo principal.",photo:"",created:Date.now()},
+      {id:a,name:"Stock",desc:"Tu caja base. Renómbrala, ponle foto y guarda aquí lo principal.",photo:"",created:Date.now()},
       {id:b,name:"Box B",desc:"",photo:"",created:Date.now()},
       {id:c,name:"Box C",desc:"",photo:"",created:Date.now()}
     ],
@@ -1435,7 +1435,7 @@ $("#btnReset").addEventListener("click",function(){
   var settings=state.settings;
   state=seedState();state.settings=settings;
   resetArmed=false;this.textContent="Borrar todo y empezar de cero";
-  commit("Inventario reiniciado. Caja Principal vuelve a ser la caja base.","general",null,{undoSnapshot:snap});
+  commit("Inventario reiniciado. Stock vuelve a ser la caja base.","general",null,{undoSnapshot:snap});
   go("home");
 });
 
@@ -1482,7 +1482,7 @@ var EXAMPLES=[
   "¿Dónde está el globo?",
   "¿Qué está en bajo stock?",
   "Presta el globo a Ana hasta mañana",
-  "Renombra la caja a a Caja Principal"
+  "Renombra la caja a a Stock"
 ];
 $("#exampleChips").innerHTML=EXAMPLES.map(function(x){
   return '<button class="chip" type="button">'+esc(x)+'</button>'}).join("");
@@ -1787,7 +1787,7 @@ function handleCommand(raw){
     });return;
   }
 
-  addAiMsg("No te seguí del todo. Puedo hacer cosas como:\n• “Muéveme ese globo a la caja b”\n• “Agrega un globo rojo a la caja a con 5 unidades”\n• “¿Dónde está el globo?”\n• “Presta el globo a Ana hasta mañana”\n• “¿Qué está en bajo stock?”\n• “Renombra la caja a a Caja Principal”");
+  addAiMsg("No te seguí del todo. Puedo hacer cosas como:\n• “Muéveme ese globo a la caja b”\n• “Agrega un globo rojo a la caja a con 5 unidades”\n• “¿Dónde está el globo?”\n• “Presta el globo a Ana hasta mañana”\n• “¿Qué está en bajo stock?”\n• “Renombra la caja a a Stock”");
 }
 
 /* ================= init ================= */
