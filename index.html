@@ -327,7 +327,7 @@ input[type=file].hidden-input{display:none}
       <div class="side-stack">
         <section class="glass panel-pad" aria-label="Alertas">
           <h3>Alertas</h3>
-          <p class="hint">Bajo stock, vencimientos y préstamos vencidos.</p>
+          <p class="hint">Bajo stock, vencimientos y pendientes vencidos.</p>
           <div id="alertsList"></div>
         </section>
         <section class="glass panel-pad" aria-label="Cajas y ubicaciones">
@@ -344,7 +344,7 @@ input[type=file].hidden-input{display:none}
     <div class="quick">
       <button data-go="inventory"><span data-icon="box"></span><b>Inventario</b><span>Buscar, mover y contar</span></button>
       <button data-go="assistant"><span data-icon="spark"></span><b>Asistente IA</b><span>“Muéveme ese globo a la caja b”</span></button>
-      <button data-go="more" data-scroll="loansPanel"><span data-icon="hand"></span><b>Préstamos</b><span>Quién tiene qué y hasta cuándo</span></button>
+      <button data-go="more" data-scroll="loansPanel"><span data-icon="hand"></span><b>Pendientes</b><span>Quién tiene qué y hasta cuándo</span></button>
       <button data-go="more" data-scroll="backupPanel"><span data-icon="shield"></span><b>Respaldo</b><span>Exportar e importar JSON / CSV</span></button>
     </div>
 
@@ -375,7 +375,7 @@ input[type=file].hidden-input{display:none}
       <button class="chip" data-state="low">Bajo stock</button>
       <button class="chip" data-state="expiring">Por vencer</button>
       <button class="chip" data-state="loaned">Prestados</button>
-      <button class="chip" data-state="overdue">Préstamo vencido</button>
+      <button class="chip" data-state="overdue">Pendiente vencido</button>
     </div>
     <div class="items" id="itemsGrid"></div>
     <div class="glass empty hidden" id="itemsEmpty"></div>
@@ -397,11 +397,11 @@ input[type=file].hidden-input{display:none}
 
   <!-- ============ MÁS ============ -->
   <main class="view" id="view-more">
-    <div class="section-title" style="margin-top:2px"><h2>Más</h2><span>préstamos, historial, QR, respaldo y grupo</span></div>
+    <div class="section-title" style="margin-top:2px"><h2>Más</h2><span>pendientes, historial, QR, respaldo y grupo</span></div>
     <div class="grid2">
       <div class="side-stack">
         <section class="glass panel-pad" id="loansPanel">
-          <h3>Préstamos y devoluciones</h3>
+          <h3>Pendientes y devoluciones</h3>
           <p class="hint">Artículos prestados con su fecha límite.</p>
           <div class="rows" id="loansList"></div>
         </section>
@@ -537,7 +537,7 @@ input[type=file].hidden-input{display:none}
     <div class="field"><label for="lDue">Fecha límite de devolución</label><input id="lDue" type="date"></div>
     <div class="sheet-actions">
       <button type="button" class="btn ghost" data-close>Cancelar</button>
-      <button type="submit" class="btn primary">Registrar préstamo</button>
+      <button type="submit" class="btn primary">Registrar pendiente</button>
     </div>
   </form>
 </section>
@@ -626,7 +626,7 @@ var LS_KEY="foodhub-mini-app-v1";
 var TOPICS={
   fotos:"Fotos y Respaldo",
   movimientos:"Movimientos e IA",
-  alertas:"Alertas y Préstamos",
+  alertas:"Alertas y Pendientes",
   general:"General"
 };
 function seedState(){
@@ -670,7 +670,7 @@ function itemAlerts(it){
   else if(d!==null&&d<=7)out.push({kind:"expiring",label:"Por vencer",detail:d===0?"Vence hoy":("Vence en "+plural(d,"día","días")+" ("+fmtDate(it.expiry)+")")});
   if(it.loan){
     var ld=daysUntil(it.loan.due);
-    if(ld!==null&&ld<0)out.push({kind:"overdue",label:"Préstamo vencido",detail:it.loan.to+" debía devolverlo el "+fmtDate(it.loan.due)});
+    if(ld!==null&&ld<0)out.push({kind:"overdue",label:"Pendiente vencido",detail:it.loan.to+" debía devolverlo el "+fmtDate(it.loan.due)});
     else out.push({kind:"loaned",label:"Prestado",detail:"Lo tiene "+it.loan.to+(it.loan.due?(" hasta el "+fmtDate(it.loan.due)):"")});
   }
   return out;
@@ -783,7 +783,7 @@ function renderFeatured(){
 function renderAlerts(){
   var list=allAlerts().filter(function(x){return x.alert.kind!=="loaned"}).slice(0,6);
   var el=$("#alertsList");
-  if(!list.length){el.innerHTML='<div class="ok-line">'+icon("check")+'<span>Todo en orden. Sin bajo stock, vencimientos ni préstamos vencidos.</span></div>';return}
+  if(!list.length){el.innerHTML='<div class="ok-line">'+icon("check")+'<span>Todo en orden. Sin bajo stock, vencimientos ni pendientes vencidos.</span></div>';return}
   el.innerHTML=list.map(function(x){
     var amber=x.alert.kind==="expiring";
     return '<div class="alert-item"><div class="alert-dot'+(amber?" amber":"")+'">'+icon("warn")+'</div>'+
@@ -953,7 +953,7 @@ function renderTelegram(){
   var desc={};
   desc[TOPICS.fotos]="Fotos de artículos y cajas, respaldos JSON/CSV.";
   desc[TOPICS.movimientos]="Movimientos, cantidades y órdenes del asistente IA.";
-  desc[TOPICS.alertas]="Bajo stock, vencimientos, préstamos y devoluciones.";
+  desc[TOPICS.alertas]="Bajo stock, vencimientos, pendientes y devoluciones.";
   desc[TOPICS.general]="Cambios de cajas y todo lo demás.";
   $("#topicsList").innerHTML=Object.keys(TOPICS).map(function(k){
     var t=TOPICS[k];
@@ -1301,7 +1301,7 @@ $("#btnDeleteBox").addEventListener("click",function(){
 var loanItemId=null;
 function openLoanSheet(id){
   loanItemId=id;var it=itemById(id);
-  $("#loanHint").textContent="Prestar “"+it.name+"” (sale de "+boxById(it.boxId).name+"). Quedará registrado en Alertas y Préstamos.";
+  $("#loanHint").textContent="Prestar “"+it.name+"” (sale de "+boxById(it.boxId).name+"). Quedará registrado en Alertas y Pendientes.";
   $("#lTo").value="";$("#lDue").value="";
   openSheet("#loanSheet");
   setTimeout(function(){$("#lTo").focus()},380);
